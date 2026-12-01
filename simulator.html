@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none';"
+  >
+  <title>Conway's Game of Life — Simulator</title>
+  <meta
+    name="description"
+    content="Interactive Conway's Game of Life simulator with an unbounded sparse universe, resizable viewport, panning, and predefined patterns."
+  >
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/simulator.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header is-collapsed" data-page="simulator">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        <li class="site-nav__item">
+          <a
+            class="site-nav__link"
+            href="index.html"
+            data-page-target="home"
+          >Home</a>
+        </li>
+        <li class="site-nav__item">
+          <a
+            class="site-nav__link"
+            href="simulator.html"
+            aria-current="page"
+            data-page-target="simulator"
+          >
+            <span>Simulator</span>
+            <span class="glider" aria-hidden="true">
+              <span class="glider__cell"></span>
+              <span class="glider__cell"></span>
+              <span class="glider__cell"></span>
+              <span class="glider__cell"></span>
+              <span class="glider__cell"></span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <section
+      class="header-panel"
+      id="header-description"
+      aria-label="Page summary"
+      aria-hidden="true"
+    >
+      <p class="header-panel__text" data-header-description>
+        Placeholder summary: draw living cells, step through generations, resize the viewport, and pan across the simulation universe.
+      </p>
+    </section>
+
+    <button
+      class="header-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="header-description"
+      aria-label="Expand page description"
+    >
+      <svg
+        class="header-toggle__chevron"
+        viewBox="0 0 12 12"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="2 8 6 4 10 8"></polyline>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <h1>Simulator</h1>
+    <p>
+      Simulator shell ready. The interactive board and simulation controls will be added in upcoming tasks.
+    </p>
+  </main>
+</body>
+</html>

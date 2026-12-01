@@ -1,0 +1,539 @@
+/* ==========================================================================
+   components.css
+   Shared header, navigation, buttons, form controls and motion.
+   All values are consumed from the tokens declared in style.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Site header (DESIGN.md 3.3, 3.3.1)
+   ========================================================================== */
+
+.site-header {
+  position: relative;
+  padding: var(--space-4) var(--header-padding-inline) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-background);
+}
+
+.site-nav {
+  display: flex;
+  justify-content: center;
+}
+
+.site-nav__list {
+  display: flex;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--header-nav-max-width);
+}
+
+.site-nav__item {
+  flex: 1 1 0;
+  display: flex;
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--header-nav-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 1px var(--color-border), 0 4px 14px -6px var(--color-accent-glow);
+  transition: color var(--duration-quick) ease, background-color var(--duration-quick) ease,
+    box-shadow var(--duration-quick) ease;
+}
+
+.site-nav__link:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-border-interactive), 0 6px 18px -4px var(--color-accent-glow);
+}
+
+.site-nav__link:active {
+  background-color: var(--color-surface-hover);
+}
+
+.site-nav__link[aria-current="page"] {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: 0 0 0 1px var(--color-accent), 0 6px 20px -6px var(--color-accent-glow);
+}
+
+.site-nav__link[aria-current="page"]:hover {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Localized outward ripple, like a disturbance on water (DESIGN.md 3.3.2). */
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after {
+  animation: nav-ripple 520ms ease-out;
+}
+
+.site-nav__link:hover {
+  animation: nav-bounce 340ms ease;
+}
+
+/* ==========================================================================
+   Expandable description panel (DESIGN.md 3.3, ARCHITECTURE.md 4)
+   ========================================================================== */
+
+.header-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  justify-items: center;
+  padding-block: var(--space-4) var(--space-2);
+  transition: grid-template-rows var(--duration-header) ease,
+    padding-block var(--duration-header) ease, visibility 0s linear 0s;
+}
+
+.header-panel__text {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  max-width: var(--header-description-max-width);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  text-align: center;
+  opacity: 1;
+  transition: opacity var(--duration-description) ease;
+}
+
+.site-header.is-collapsed .header-panel {
+  grid-template-rows: 0fr;
+  padding-block: 0;
+  visibility: hidden;
+  transition: grid-template-rows var(--duration-header) ease,
+    padding-block var(--duration-header) ease,
+    visibility 0s linear var(--duration-header);
+}
+
+.site-header.is-collapsed .header-panel__text {
+  opacity: 0;
+}
+
+.header-toggle {
+  position: absolute;
+  right: var(--header-padding-inline);
+  bottom: calc(var(--space-2) * -1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  cursor: pointer;
+  transition: background-color var(--duration-quick) ease,
+    border-color var(--duration-quick) ease;
+}
+
+.header-toggle:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border-interactive);
+}
+
+.header-toggle__chevron {
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: transform var(--duration-header) ease;
+}
+
+.site-header.is-collapsed .header-toggle__chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-interactive);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--duration-quick) ease, color var(--duration-quick) ease,
+    box-shadow var(--duration-quick) ease;
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-accent), 0 6px 16px -8px var(--color-accent-glow);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button--primary {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.button--primary:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-glow), 0 8px 22px -8px var(--color-accent-glow);
+}
+
+.button--icon {
+  width: 2.5rem;
+  padding: 0;
+}
+
+.button__icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: currentColor;
+}
+
+/* ==========================================================================
+   Form controls
+   ========================================================================== */
+
+.field-group {
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.field-group > legend {
+  padding: 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  min-width: 0;
+}
+
+.field__label {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.field__value {
+  min-width: 3.5ch;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  flex: 1 1 7rem;
+  min-width: 5rem;
+  height: 1.75rem;
+  accent-color: var(--color-accent);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input[type="radio"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 var(--space-1) 0 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.choice:hover {
+  background-color: var(--color-surface);
+}
+
+select {
+  min-height: 2.5rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border-interactive);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+select:disabled {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   Status message
+   ========================================================================== */
+
+.status-message {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.status-message[data-tone="error"] {
+  color: var(--color-text);
+  border-left: 2px solid var(--color-accent);
+  padding-left: var(--space-2);
+}
+
+/* ==========================================================================
+   Decorative glider (DESIGN.md 3.3.2, 3.3.3)
+   Five particles replay four genuine generations of a glider. The window is
+   normalized so the diagonal drift wraps into the glyph, which keeps the CSS
+   loop seamless. Every displayed frame is a real generation state.
+   ========================================================================== */
+
+.glider {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: calc(var(--glider-unit) * 4);
+  height: calc(var(--glider-unit) * 4);
+  vertical-align: middle;
+}
+
+.glider__cell {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--glider-unit);
+  height: var(--glider-unit);
+  background-color: currentColor;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(1, end);
+}
+
+.glider__cell:nth-child(1) {
+  transform: translate(calc(var(--glider-unit) * 1), 0);
+  animation-name: glider-particle-1;
+}
+
+.glider__cell:nth-child(2) {
+  transform: translate(calc(var(--glider-unit) * 2), var(--glider-unit));
+  animation-name: glider-particle-2;
+}
+
+.glider__cell:nth-child(3) {
+  transform: translate(0, calc(var(--glider-unit) * 2));
+  animation-name: glider-particle-3;
+}
+
+.glider__cell:nth-child(4) {
+  transform: translate(var(--glider-unit), calc(var(--glider-unit) * 2));
+  animation-name: glider-particle-4;
+}
+
+.glider__cell:nth-child(5) {
+  transform: translate(calc(var(--glider-unit) * 2), calc(var(--glider-unit) * 2));
+  animation-name: glider-particle-5;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes nav-bounce {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-3px);
+  }
+  75% {
+    transform: translateY(-1px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes nav-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  35% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes glider-particle-1 {
+  0%,
+  100% {
+    transform: translate(calc(var(--glider-unit) * 1), 0);
+  }
+  25% {
+    transform: translate(0, calc(var(--glider-unit) * 1));
+  }
+  50% {
+    transform: translate(0, calc(var(--glider-unit) * 2));
+  }
+  75% {
+    transform: translate(var(--glider-unit), calc(var(--glider-unit) * 1));
+  }
+}
+
+@keyframes glider-particle-2 {
+  0%,
+  25%,
+  50% {
+    transform: translate(calc(var(--glider-unit) * 2), var(--glider-unit));
+  }
+  75% {
+    transform: translate(calc(var(--glider-unit) * 2), calc(var(--glider-unit) * 2));
+  }
+  100% {
+    transform: translate(calc(var(--glider-unit) * 3), calc(var(--glider-unit) * 2));
+  }
+}
+
+@keyframes glider-particle-3 {
+  0% {
+    transform: translate(0, calc(var(--glider-unit) * 2));
+  }
+  25% {
+    transform: translate(var(--glider-unit), calc(var(--glider-unit) * 2));
+  }
+  50%,
+  75%,
+  100% {
+    transform: translate(var(--glider-unit), calc(var(--glider-unit) * 3));
+  }
+}
+
+@keyframes glider-particle-4 {
+  0% {
+    transform: translate(var(--glider-unit), calc(var(--glider-unit) * 2));
+  }
+  25% {
+    transform: translate(var(--glider-unit), calc(var(--glider-unit) * 3));
+  }
+  50%,
+  75%,
+  100% {
+    transform: translate(calc(var(--glider-unit) * 2), calc(var(--glider-unit) * 3));
+  }
+}
+
+@keyframes glider-particle-5 {
+  0%,
+  25%,
+  50% {
+    transform: translate(calc(var(--glider-unit) * 2), calc(var(--glider-unit) * 2));
+  }
+  75% {
+    transform: translate(calc(var(--glider-unit) * 3), calc(var(--glider-unit) * 2));
+  }
+  100% {
+    transform: translate(calc(var(--glider-unit) * 3), calc(var(--glider-unit) * 3));
+  }
+}
+
+/* ==========================================================================
+   Reduced motion (DESIGN.md 8.2, A11Y-001)
+   Decorative motion is suppressed; transitions are shortened.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__link:hover {
+    animation: none;
+  }
+
+  .site-nav__link:hover::after,
+  .site-nav__link:focus-visible::after {
+    animation: none;
+  }
+
+  .glider__cell {
+    animation: none;
+  }
+
+  .header-panel,
+  .header-panel__text,
+  .header-toggle__chevron,
+  .skip-link {
+    transition-duration: 1ms;
+  }
+}

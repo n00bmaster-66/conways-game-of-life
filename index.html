@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none';"
+  >
+  <title>Conway's Game of Life — Overview</title>
+  <meta
+    name="description"
+    content="An accessible introduction to Conway's Game of Life, its four rules, significance, and interactive cellular automaton simulator."
+  >
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/home.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" data-page="home">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        <li class="site-nav__item">
+          <a
+            class="site-nav__link"
+            href="index.html"
+            aria-current="page"
+            data-page-target="home"
+          >Home</a>
+        </li>
+        <li class="site-nav__item">
+          <a
+            class="site-nav__link"
+            href="simulator.html"
+            data-page-target="simulator"
+          >
+            <span>Simulator</span>
+            <span class="glider" aria-hidden="true">
+              <span class="glider__cell"></span>
+              <span class="glider__cell"></span>
+              <span class="glider__cell"></span>
+              <span class="glider__cell"></span>
+              <span class="glider__cell"></span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <section class="header-panel" id="header-description" aria-label="Page summary">
+      <p class="header-panel__text" data-header-description>
+        Placeholder summary: explore how simple local rules produce emergent cellular life, then launch the interactive simulator.
+      </p>
+    </section>
+
+    <button
+      class="header-toggle"
+      type="button"
+      aria-expanded="true"
+      aria-controls="header-description"
+      aria-label="Collapse page description"
+    >
+      <svg
+        class="header-toggle__chevron"
+        viewBox="0 0 12 12"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="2 8 6 4 10 8"></polyline>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <h1>Conway's Game of Life</h1>
+    <p>
+      Homepage shell ready. Structured content sections and illustrations will be added in upcoming tasks.
+    </p>
+  </main>
+
+  <footer>
+    <p>
+      Placeholder footer: references, author credit, and repository link will be finalized in upcoming tasks.
+    </p>
+  </footer>
+</body>
+</html>
