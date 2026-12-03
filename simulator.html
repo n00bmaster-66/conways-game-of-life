@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="simulator-page">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,10 +14,10 @@
   >
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/simulator.css">
   <script type="module" src="js/simulator.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header is-collapsed" data-page="simulator">
     <nav class="site-nav" aria-label="Primary navigation">
@@ -56,7 +56,7 @@
       aria-hidden="true"
     >
       <p class="header-panel__text" data-header-description>
-        Placeholder summary: draw living cells, step through generations, resize the viewport, and pan across the simulation universe.
+        Draw living cells, step through generations, and explore an evolving universe.
       </p>
     </section>
 
@@ -82,11 +82,141 @@
     </button>
   </header>
 
-  <main id="main-content" tabindex="-1">
-    <h1>Simulator</h1>
-    <p>
-      Simulator shell ready. The interactive board and simulation controls will be added in upcoming tasks.
-    </p>
+  <main id="main-content" class="simulator-main" tabindex="-1">
+    <h1 class="visually-hidden">Conway's Game of Life Simulator</h1>
+
+    <section class="board-section" aria-labelledby="board-heading">
+      <h2 id="board-heading" class="visually-hidden">Simulation board</h2>
+      <section class="board-viewport" aria-label="Simulation grid viewport">
+        <table
+          class="life-board"
+          role="grid"
+          aria-labelledby="board-heading"
+          tabindex="0"
+        >
+          <tbody class="life-board__body"></tbody>
+        </table>
+      </section>
+    </section>
+
+    <section class="sim-workspace" aria-label="Simulation statistics and controls">
+      <dl class="sim-stats" aria-label="Simulation information">
+        <dt class="sim-stat__term">Generation</dt>
+        <dd class="sim-stat__value" data-stat="generation">0</dd>
+        <dt class="sim-stat__term">Population</dt>
+        <dd class="sim-stat__value" data-stat="population">0</dd>
+        <dt class="sim-stat__term">Status</dt>
+        <dd class="sim-stat__value" data-stat="status">Paused</dd>
+        <dt class="sim-stat__term">Origin</dt>
+        <dd class="sim-stat__value" data-stat="origin">(-40, -20)</dd>
+        <dt class="sim-stat__term">Position</dt>
+        <dd class="sim-stat__value" data-stat="position">—</dd>
+      </dl>
+
+      <section class="sim-controls" aria-label="Simulation control bar">
+        <section class="sim-toolbar" aria-label="Playback controls">
+          <ul class="sim-actions">
+            <li>
+              <button
+                type="button"
+                class="button button--primary"
+                data-action="run"
+              >Run</button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="button"
+                data-action="stop"
+                disabled
+              >Stop</button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="button"
+                data-action="step"
+              >Next step</button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="button"
+                data-action="reset"
+              >Reset</button>
+            </li>
+          </ul>
+
+        </section>
+
+        <section class="sim-deck" aria-label="Simulation parameters and patterns">
+          <fieldset class="field-group sim-card sim-card--sliders">
+            <legend>Parameters</legend>
+            <p class="field">
+              <label class="field__label" for="speed-range">Speed</label>
+              <input
+                id="speed-range"
+                type="range"
+                aria-label="Speed in generations per second"
+                min="1"
+                max="30"
+                step="1"
+                value="5"
+              >
+            </p>
+            <p class="field">
+              <label class="field__label" for="size-range">Grid size</label>
+              <input
+                id="size-range"
+                type="range"
+                aria-label="Grid size in columns"
+                min="20"
+                max="120"
+                step="2"
+                value="80"
+              >
+            </p>
+            <section class="sim-visibility" aria-label="Board appearance">
+              <label class="sim-visibility__option" for="trail-toggle">
+                <input id="trail-toggle" type="checkbox" checked>
+                <span>Cell trails</span>
+              </label>
+              <label class="sim-visibility__option" for="grid-toggle">
+                <input id="grid-toggle" type="checkbox" checked>
+                <span>Grid lines</span>
+              </label>
+            </section>
+          </fieldset>
+
+          <fieldset class="field-group sim-card sim-card--patterns">
+            <legend>Patterns</legend>
+            <p class="field sim-pattern-field">
+              <label class="field__label" for="pattern-select">Choose pattern</label>
+              <select id="pattern-select" name="pattern" disabled>
+                <option value="">Loading patterns...</option>
+              </select>
+            </p>
+            <p class="field sim-pattern-field">
+              <label class="field__label" for="pattern-direction">Direction</label>
+              <select id="pattern-direction" name="direction">
+                <option value="0">Original (0°)</option>
+                <option value="90">Clockwise (90°)</option>
+                <option value="180">Reversed (180°)</option>
+                <option value="270">Counterclockwise (90°)</option>
+              </select>
+            </p>
+            <button
+              type="button"
+              class="button sim-pattern-submit"
+              data-action="place-pattern"
+              disabled
+            >Place pattern</button>
+          </fieldset>
+
+        </section>
+      </section>
+
+    </section>
   </main>
 </body>
 </html>

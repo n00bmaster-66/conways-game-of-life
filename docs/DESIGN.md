@@ -260,6 +260,8 @@ Users shall be able to follow cellular patterns that move beyond the initially v
 
 Panning shall remain available while the simulation is running or paused.
 
+Users shall pan by dragging with the right mouse button or by pressing the arrow keys. Focused controls shall retain their normal arrow-key behavior.
+
 ### 5.3. Simulation Controls
 
 | Control | Behavior |
@@ -279,22 +281,9 @@ The controls shall provide appropriate visual feedback indicating their current 
 
 ### 5.4. Cell Interaction
 
-The simulator shall provide two interaction modes:
+Clicking or tapping shall toggle an individual cell; dragging with the primary pointer or touch shall draw multiple living cells. Cellular modification shall be available while the simulation is running or paused; running generations shall evolve from the current edited state.
 
-- **Draw mode:** Allows users to modify cellular states.
-- **Pan mode:** Allows users to navigate the simulation universe without modifying cellular states, as established in Section 5.2.1.
-
-| Interaction | Draw Mode | Pan Mode |
-|---|---|---|
-| Click or tap | Toggle an individual cell between alive and dead. | No cellular modification. |
-| Pointer or touch dragging | Draw multiple living cells. | Move the visible grid. |
-| Keyboard interaction | Navigate and modify individual cells. | Move the visible grid. |
-
-Draw mode shall be the default interaction mode.
-
-Cellular modification shall only be available while the simulation is paused. Panning shall remain available while the simulation is running or paused.
-
-Users shall be able to switch between interaction modes through a dedicated control.
+Right-button dragging and arrow keys pan as described in Section 5.2.1. Space and Enter shall not modify cells. Resizing shall update continuously while the grid-size slider moves, and the mouse wheel shall resize the grid when the pointer is over the board, even after another control receives focus. Normal scrolling shall remain available outside the board.
 
 ### 5.5. Simulation Information
 
@@ -317,7 +306,7 @@ The simulator shall utilize the following initial configuration:
 
 | Property | Value |
 |---|---|
-| Default visible grid | 60 × 30 cells |
+| Default visible grid | 80 × 40 cells |
 | Minimum visible grid | 20 × 10 cells |
 | Maximum visible grid | 120 × 60 cells |
 | Default simulation speed | 5 generations per second |
@@ -326,7 +315,6 @@ The simulator shall utilize the following initial configuration:
 | Initial simulation status | Paused |
 | Initial population | 0 |
 | Initial generation | 0 |
-| Default interaction mode | Draw mode |
 
 These configuration values may be refined following performance, usability, and responsive design verification, subject to explicit developer approval.
 

@@ -1,26 +1,46 @@
 /* ==========================================================================
    style.css
    Design tokens, base layer and shared primitives.
-   Token names and values follow DESIGN.md Section 6.2 and 7.1 exactly.
    ========================================================================== */
 
 :root {
-  /* --- Global colour palette (DESIGN.md 6.2 / 7.1) --- */
-  --color-background: #171915;
-  --color-surface: #272e23;
-  --color-surface-hover: #343d2d;
-  --color-accent: #b5d96c;
-  --color-text: #dce6c9;
-  --color-text-muted: #98aa83;
-  --color-border: #52623f;
-  --color-border-interactive: #80936a;
+  color-scheme: dark;
+
+  /* --- Global colour palette --- */
+  --color-background: #0c1020;
+  --color-surface: #16172d;
+  --color-surface-hover: #22213b;
+  --color-accent: #74d8ee;
+  --color-text: #e8e9f6;
+  --color-text-muted: #a7afc8;
+  --color-border: #48516f;
+  --color-border-interactive: #8c98bb;
 
   /* --- Semantic colour tokens derived from the palette --- */
   --color-cell-alive: var(--color-accent);
   --color-cell-dead: var(--color-surface);
+  --color-cell-trail-1: rgba(116, 216, 238, 0.48);
+  --color-cell-trail-2: rgba(116, 216, 238, 0.22);
+  --color-cell-trail-3: rgba(116, 216, 238, 0.1);
   --color-focus: var(--color-accent);
-  --color-accent-glow: rgba(181, 217, 108, 0.32);
+  --color-accent-glow: rgba(116, 216, 238, 0.32);
   --color-on-accent: var(--color-background);
+
+  /* Restrained spectral light and brushed-metal details. */
+  --aura-cyan: rgba(91, 205, 239, 0.25);
+  --aura-violet: rgba(97, 75, 175, 0.26);
+  --aura-wine: rgba(147, 67, 126, 0.22);
+  --aura-cyan-soft: rgba(91, 205, 239, 0.11);
+  --aura-violet-soft: rgba(97, 75, 175, 0.14);
+  --aura-wine-soft: rgba(147, 67, 126, 0.10);
+  --aura-cyan-faint: rgba(91, 205, 239, 0.035);
+  --aura-violet-faint: rgba(97, 75, 175, 0.035);
+  --aura-grain: url("../assets/aura-grain.svg");
+  --aura-gradient: linear-gradient(110deg, transparent, var(--aura-cyan), var(--aura-violet), var(--aura-wine), transparent);
+  --aura-shadow: -10px 12px 36px -24px var(--aura-cyan), 12px 14px 38px -24px var(--aura-violet), 0 18px 42px -30px var(--aura-wine);
+  --chrome-line: rgba(220, 225, 246, 0.15);
+  --chrome-highlight: rgba(235, 239, 255, 0.09);
+  --chrome-sheen: linear-gradient(150deg, var(--chrome-highlight), transparent 48%);
 
   /* --- Spacing scale (DESIGN.md 7.2) --- */
   --space-1: 0.25rem;
@@ -55,11 +75,6 @@
   --header-nav-height: 3.25rem;
   --header-padding-inline: var(--space-5);
   --header-description-max-width: 37.5rem;
-
-  /* --- Simulation cell sizing --- */
-  --cell-size: 0.875rem;
-  --cell-gap: 1px;
-  --board-min-height: 14rem;
 }
 
 /* ==========================================================================
@@ -81,6 +96,11 @@ html {
 body {
   margin: 0;
   background-color: var(--color-background);
+  background-image: var(--aura-grain),
+    radial-gradient(ellipse 44rem 22rem at 92% 0%, var(--aura-violet-soft), transparent 72%),
+    radial-gradient(ellipse 34rem 22rem at 4% 12%, var(--aura-cyan-soft), transparent 72%),
+    radial-gradient(ellipse 38rem 24rem at 75% 65%, var(--aura-wine-soft), transparent 75%);
+  background-size: 180px 180px, auto, auto, auto;
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-body);
@@ -184,31 +204,4 @@ img {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
-
-.skip-link {
-  position: absolute;
-  top: 0;
-  left: var(--space-4);
-  z-index: 20;
-  padding: var(--space-2) var(--space-4);
-  transform: translateY(-120%);
-  border-radius: 0 0 var(--radius) var(--radius);
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  text-decoration: none;
-  transition: transform var(--duration-description) ease;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-  color: var(--color-on-accent);
-}
-
-/* The skip target receives focus programmatically; the ring is drawn by the
-   landing heading and the page margin instead. */
-main:focus {
-  outline: none;
 }

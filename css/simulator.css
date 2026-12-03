@@ -1,0 +1,330 @@
+/* ==========================================================================
+   simulator.css
+   Simulator board, statistics, centralized control deck, and responsive layout.
+   Consumes :root tokens defined in style.css.
+   ========================================================================== */
+
+/* Keep the board width stable when the page needs a scrollbar. */
+html.simulator-page {
+  scrollbar-gutter: stable;
+}
+
+.simulator-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--header-padding-inline) var(--space-6);
+}
+
+/* ==========================================================================
+   Board viewport and semantic grid (DESIGN.md 5.2, 7.4, ARCHITECTURE.md 9)
+   Fixed 2:1 viewport. The grid's background fills the entire board; each cell
+   draws its right and bottom lines so fractional sizing cannot expose seams.
+   ========================================================================== */
+
+.board-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.board-viewport {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 50%;
+  margin-inline: auto;
+  overflow: hidden;
+  overflow-anchor: none;
+  border-radius: 0.35rem;
+  background-color: var(--color-background);
+  /* A soft split-spectrum reflection frames the instrument without adding
+     geometry to the grid or making the cell lines less legible. */
+  box-shadow: -14px 12px 42px -28px var(--aura-cyan),
+    15px 14px 44px -28px var(--aura-violet),
+    0 24px 55px -35px var(--aura-wine);
+}
+
+.life-board {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-background);
+  user-select: none;
+  touch-action: none;
+}
+
+.life-board__body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: var(--color-cell-dead);
+}
+
+.life-board tr {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.life-board td {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.life-cell {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  /* Draw each shared grid line once on the cell itself. This avoids creating
+     a separate positioned box for every cell in the visible universe. */
+  border: 0;
+  border-right: 1px solid var(--color-background);
+  border-bottom: 1px solid var(--color-background);
+  background-color: transparent;
+  font-size: 0;
+  contain: layout style paint;
+}
+
+/* Keep grid separators between cells, but not around the viewport edge. */
+.life-board tr:last-child .life-cell {
+  border-bottom-color: transparent;
+}
+
+.life-board .life-cell:last-child {
+  border-right-color: transparent;
+}
+
+.life-board.grid-hidden .life-cell {
+  border-color: transparent;
+}
+
+.life-board.is-panning .life-cell {
+  cursor: grabbing;
+}
+
+.life-cell.is-alive {
+  background-color: var(--color-cell-alive);
+}
+
+.life-cell.is-trail-1 {
+  background-color: var(--color-cell-trail-1);
+}
+
+.life-cell.is-trail-2 {
+  background-color: var(--color-cell-trail-2);
+}
+
+.life-cell.is-trail-3 {
+  background-color: var(--color-cell-trail-3);
+}
+
+.life-board.are-trails-hidden .life-cell:is(.is-trail-1, .is-trail-2, .is-trail-3) {
+  background-color: transparent;
+}
+
+@media (hover: hover) {
+  .life-cell:not(.is-alive):not(.is-trail-1):not(.is-trail-2):not(.is-trail-3):hover,
+  .life-board.are-trails-hidden .life-cell:not(.is-alive):hover {
+    background-color: var(--color-surface-hover);
+  }
+}
+
+.life-board:focus-visible {
+  outline: none;
+}
+
+/* ==========================================================================
+   Statistics bar (DESIGN.md 5.5)
+   ========================================================================== */
+
+.sim-workspace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(100%, 56rem);
+  margin-inline: auto;
+}
+
+.sim-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-1) var(--space-3);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-block: 1px solid transparent;
+  background:
+    linear-gradient(90deg, transparent, var(--chrome-line) 24%, var(--chrome-line) 76%, transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, var(--chrome-line) 24%, var(--chrome-line) 76%, transparent) bottom / 100% 1px no-repeat,
+    radial-gradient(ellipse 30% 50% at 30% 50%, var(--aura-cyan-faint), transparent),
+    radial-gradient(ellipse 30% 50% at 70% 50%, var(--aura-violet-faint), transparent);
+}
+
+.sim-stat__term {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sim-stat__value {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Centralized bottom control bar (DESIGN.md 5.1, 5.3, 5.4, 9.4)
+   ========================================================================== */
+
+.sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-2) var(--space-4);
+}
+
+.sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.sim-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.sim-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-2) var(--space-5);
+  border: 0;
+  border-top: 1px solid var(--chrome-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.sim-card > legend {
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+}
+
+.sim-card .field__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.sim-card--sliders .field__label {
+  min-width: 9ch;
+}
+
+.sim-visibility {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.sim-visibility__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sim-visibility__option input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.sim-pattern-field {
+  flex-wrap: nowrap;
+}
+
+.sim-pattern-field select {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.sim-pattern-submit {
+  width: 100%;
+}
+
+@media (max-width: 36rem) {
+  .simulator-main {
+    padding-inline: var(--space-3);
+  }
+
+  .sim-stats {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    justify-items: start;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .sim-stats dd {
+    justify-self: end;
+  }
+
+  .sim-deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

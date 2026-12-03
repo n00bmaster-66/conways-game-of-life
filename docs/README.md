@@ -7,7 +7,7 @@ A framework-free, client-side web application centered on an interactive Conway'
 ## Planned application
 
 - Homepage: introductory context, built-in glider gun illustration, four illustrated rules, significance, simulator link and references.
-- Simulator: virtually infinite cellular universe with a finite resizable/pannable view; Run, Stop, Next step, Reset, speed control, Draw/Pan modes, simulation information, predefined patterns and persistent speed/grid preferences.
+- Simulator: virtually infinite cellular universe with a finite resizable/pannable view; Run, Stop, Next step, Reset, speed control, pointer drawing, right-drag and arrow-key panning, simulation information, predefined patterns and persistent speed/grid preferences.
 - Shared expandable navigation and retro computational visual identity; responsive, accessible and secure implementation.
 
 ## Technology

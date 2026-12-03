@@ -1,0 +1,28 @@
+.home-demo {
+  min-width: 0;
+  margin: 0;
+}
+
+.home-demo__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 5;
+  border-radius: var(--radius);
+  box-shadow: var(--aura-shadow);
+}
+
+.home-demo figcaption {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.home-demo__toggle {
+  margin-top: var(--space-3);
+}
+
+.home-demo__canvas[hidden],
+.home-demo__toggle[hidden] {
+  display: none;
+}

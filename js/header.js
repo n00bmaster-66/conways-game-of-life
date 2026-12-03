@@ -1,12 +1,9 @@
 'use strict';
 
-/**
- * Trusted placeholder descriptions for each page until final copy is approved
- * in TASK-027. Rendered strictly via textContent.
- */
+/** Page descriptions are rendered strictly via textContent. */
 const PAGE_DESCRIPTIONS = Object.freeze({
-  home: 'Placeholder summary: explore how simple local rules produce emergent cellular life, then launch the interactive simulator.',
-  simulator: 'Placeholder summary: draw living cells, step through generations, resize the viewport, and pan across the simulation universe.'
+  home: 'Learn about Conway\'s Game of Life, its rules, and the patterns they produce.',
+  simulator: 'Playground for Conway\'s Game of Life. Let your imagination grow. Create patterns, and see how they evolve over time.',
 });
 
 const INTERACTIVE_SELECTOR =
