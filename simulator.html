@@ -18,36 +18,41 @@
   <script type="module" src="js/simulator.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header is-collapsed" data-page="simulator">
-    <nav class="site-nav" aria-label="Primary navigation">
-      <ul class="site-nav__list">
-        <li class="site-nav__item">
-          <a
-            class="site-nav__link"
-            href="index.html"
-            data-page-target="home"
-          >Home</a>
-        </li>
-        <li class="site-nav__item">
-          <a
-            class="site-nav__link"
-            href="simulator.html"
-            aria-current="page"
-            data-page-target="simulator"
-          >
-            <span>Simulator</span>
-            <span class="glider" aria-hidden="true">
-              <span class="glider__cell"></span>
-              <span class="glider__cell"></span>
-              <span class="glider__cell"></span>
-              <span class="glider__cell"></span>
-              <span class="glider__cell"></span>
-            </span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <section class="site-header__bar" aria-label="Site masthead">
+      <p class="site-header__meta" aria-hidden="true">Conway · 1970</p>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="index.html"
+              data-page-target="home"
+            >Home</a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="simulator.html"
+              aria-current="page"
+              data-page-target="simulator"
+            >
+              <span>Simulator</span>
+              <span class="glider" aria-hidden="true">
+                <span class="glider__cell"></span>
+                <span class="glider__cell"></span>
+                <span class="glider__cell"></span>
+                <span class="glider__cell"></span>
+                <span class="glider__cell"></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <p class="site-header__meta site-header__meta--right" aria-hidden="true">Rule B3/S23</p>
+    </section>
 
     <section
       class="header-panel"
@@ -87,34 +92,39 @@
 
     <section class="board-section" aria-labelledby="board-heading">
       <h2 id="board-heading" class="visually-hidden">Simulation board</h2>
-      <section class="board-viewport" aria-label="Simulation grid viewport">
-        <table
-          class="life-board"
-          role="grid"
-          aria-labelledby="board-heading"
-          tabindex="0"
-        >
-          <tbody class="life-board__body"></tbody>
-        </table>
+
+      <section class="board-frame" aria-label="Simulation viewport and telemetry">
+        <dl class="sim-stats" aria-label="Simulation information">
+          <dt class="sim-stat__term">Status</dt>
+          <dd class="sim-stat__value sim-stat__value--status" data-stat="status" data-running="false">Paused</dd>
+          <dt class="sim-stat__term">Generation</dt>
+          <dd class="sim-stat__value" data-stat="generation">0</dd>
+          <dt class="sim-stat__term">Population</dt>
+          <dd class="sim-stat__value" data-stat="population">0</dd>
+          <dt class="sim-stat__term">Origin</dt>
+          <dd class="sim-stat__value" data-stat="origin">(-40, -20)</dd>
+          <dt class="sim-stat__term">Cursor</dt>
+          <dd class="sim-stat__value" data-stat="position">—</dd>
+        </dl>
+
+        <section class="board-viewport" aria-label="Simulation grid viewport">
+          <table
+            class="life-board"
+            role="grid"
+            aria-labelledby="board-heading"
+            aria-describedby="board-instructions"
+            tabindex="0"
+          >
+            <tbody class="life-board__body"></tbody>
+          </table>
+        </section>
       </section>
     </section>
 
-    <section class="sim-workspace" aria-label="Simulation statistics and controls">
-      <dl class="sim-stats" aria-label="Simulation information">
-        <dt class="sim-stat__term">Generation</dt>
-        <dd class="sim-stat__value" data-stat="generation">0</dd>
-        <dt class="sim-stat__term">Population</dt>
-        <dd class="sim-stat__value" data-stat="population">0</dd>
-        <dt class="sim-stat__term">Status</dt>
-        <dd class="sim-stat__value" data-stat="status">Paused</dd>
-        <dt class="sim-stat__term">Origin</dt>
-        <dd class="sim-stat__value" data-stat="origin">(-40, -20)</dd>
-        <dt class="sim-stat__term">Position</dt>
-        <dd class="sim-stat__value" data-stat="position">—</dd>
-      </dl>
-
-      <section class="sim-controls" aria-label="Simulation control bar">
-        <section class="sim-toolbar" aria-label="Playback controls">
+    <section class="sim-workspace" aria-label="Simulation controls">
+      <section class="sim-controls" aria-label="Simulation control deck">
+        <fieldset class="field-group sim-card sim-card--playback">
+          <legend>Playback</legend>
           <ul class="sim-actions">
             <li>
               <button
@@ -136,7 +146,7 @@
                 type="button"
                 class="button"
                 data-action="step"
-              >Next step</button>
+              >Step</button>
             </li>
             <li>
               <button
@@ -146,13 +156,12 @@
               >Reset</button>
             </li>
           </ul>
+        </fieldset>
 
-        </section>
-
-        <section class="sim-deck" aria-label="Simulation parameters and patterns">
-          <fieldset class="field-group sim-card sim-card--sliders">
-            <legend>Parameters</legend>
-            <p class="field">
+        <fieldset class="field-group sim-card sim-card--parameters">
+          <legend>Parameters</legend>
+          <section class="sim-sliders" aria-label="Speed and grid dimensions">
+            <p class="field sim-slider-field">
               <label class="field__label" for="speed-range">Speed</label>
               <input
                 id="speed-range"
@@ -163,9 +172,10 @@
                 step="1"
                 value="5"
               >
+              <output class="field__value" for="speed-range" data-output="speed">5 gen/s</output>
             </p>
-            <p class="field">
-              <label class="field__label" for="size-range">Grid size</label>
+            <p class="field sim-slider-field">
+              <label class="field__label" for="size-range">Grid</label>
               <input
                 id="size-range"
                 type="range"
@@ -175,34 +185,37 @@
                 step="2"
                 value="80"
               >
+              <output class="field__value" for="size-range" data-output="size">80 × 40</output>
             </p>
-            <section class="sim-visibility" aria-label="Board appearance">
-              <label class="sim-visibility__option" for="trail-toggle">
-                <input id="trail-toggle" type="checkbox" checked>
-                <span>Cell trails</span>
-              </label>
-              <label class="sim-visibility__option" for="grid-toggle">
-                <input id="grid-toggle" type="checkbox" checked>
-                <span>Grid lines</span>
-              </label>
-            </section>
-          </fieldset>
+          </section>
+          <section class="sim-visibility" aria-label="Board appearance">
+            <label class="sim-visibility__option" for="trail-toggle">
+              <input id="trail-toggle" type="checkbox" checked>
+              <span>Cell trails</span>
+            </label>
+            <label class="sim-visibility__option" for="grid-toggle">
+              <input id="grid-toggle" type="checkbox" checked>
+              <span>Grid lines</span>
+            </label>
+          </section>
+        </fieldset>
 
-          <fieldset class="field-group sim-card sim-card--patterns">
-            <legend>Patterns</legend>
+        <fieldset class="field-group sim-card sim-card--patterns">
+          <legend>Patterns</legend>
+          <section class="sim-pattern-controls" aria-label="Pattern selection and placement">
             <p class="field sim-pattern-field">
-              <label class="field__label" for="pattern-select">Choose pattern</label>
-              <select id="pattern-select" name="pattern" disabled>
+              <label class="field__label visually-hidden" for="pattern-select">Choose pattern</label>
+              <select id="pattern-select" name="pattern" aria-label="Choose pattern" disabled>
                 <option value="">Loading patterns...</option>
               </select>
             </p>
-            <p class="field sim-pattern-field">
-              <label class="field__label" for="pattern-direction">Direction</label>
-              <select id="pattern-direction" name="direction">
-                <option value="0">Original (0°)</option>
-                <option value="90">Clockwise (90°)</option>
-                <option value="180">Reversed (180°)</option>
-                <option value="270">Counterclockwise (90°)</option>
+            <p class="field sim-pattern-field sim-pattern-field--direction">
+              <label class="field__label visually-hidden" for="pattern-direction">Direction</label>
+              <select id="pattern-direction" name="direction" aria-label="Pattern orientation">
+                <option value="0">0°</option>
+                <option value="90">90° CW</option>
+                <option value="180">180°</option>
+                <option value="270">90° CCW</option>
               </select>
             </p>
             <button
@@ -210,12 +223,14 @@
               class="button sim-pattern-submit"
               data-action="place-pattern"
               disabled
-            >Place pattern</button>
-          </fieldset>
-
-        </section>
+            >Place</button>
+          </section>
+        </fieldset>
       </section>
 
+      <p id="board-instructions" class="sim-hint">
+        Click or drag to draw cells · Right-drag or Arrow keys to pan (Shift for 5×) · Scroll over board to resize grid
+      </p>
     </section>
   </main>
 </body>

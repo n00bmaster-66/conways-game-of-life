@@ -41,7 +41,7 @@ function orientPattern(pattern, direction) {
     case '90':
       return { width: height, height: width, cells: cells.map(([x, y]) => [height - 1 - y, x]) };
     case '180':
-      return { width, height, cells: cells.map(([x, y]) => [width - 1 - x, height - 1 - y]) };
+      return { width: height, height: width, cells: cells.map(([x, y]) => [width - 1 - x, height - 1 - y]) };
     case '270':
       return { width: height, height: width, cells: cells.map(([x, y]) => [y, width - 1 - x]) };
     default:
@@ -67,11 +67,14 @@ function initSimulatorPage() {
   const resetButton = controlsSection.querySelector('[data-action="reset"]');
   const speedInput = document.getElementById('speed-range');
   const sizeInput = document.getElementById('size-range');
+  const speedOutput = controlsSection.querySelector('[data-output="speed"]');
+  const sizeOutput = controlsSection.querySelector('[data-output="size"]');
   const trailToggle = document.getElementById('trail-toggle');
   const gridToggle = document.getElementById('grid-toggle');
   const patternSelect = document.getElementById('pattern-select');
   const directionSelect = document.getElementById('pattern-direction');
   const placePatternButton = controlsSection.querySelector('[data-action="place-pattern"]');
+  const siteHeader = document.querySelector('.site-header');
 
   const statEls = {
     generation: document.querySelector('[data-stat="generation"]'),
@@ -89,6 +92,7 @@ function initSimulatorPage() {
     trail1: new Set(),
     trail2: new Set(),
     trail3: new Set(),
+    trailsEnabled: trailToggle instanceof HTMLInputElement ? trailToggle.checked : true,
     generation: 0,
     running: false,
     speed: initialPrefs.speed,
@@ -113,50 +117,63 @@ function initSimulatorPage() {
   let resizeRafId = null;
   let resizeSaveTimerId = null;
   let hoveredPointer = null;
+  let lastHoveredText = '—';
 
   const board = createBoard(boardTable);
 
-  // Use the rendered cell's own indexes, since flex layout may round adjacent
-  // cell boundaries differently from a calculation based on average width.
-  function cellUnderPointer(clientX, clientY) {
-    const target = document.elementFromPoint(clientX, clientY);
-    const cell = target?.closest('td');
-    const row = cell?.parentElement;
-    if (
-      cell instanceof HTMLTableCellElement && boardTable.contains(cell) &&
-      row instanceof HTMLTableRowElement && row.sectionRowIndex >= 0 && cell.cellIndex >= 0
-    ) {
-      return { col: cell.cellIndex, row: row.sectionRowIndex };
+  function syncSliderReadouts(speedValue, columnsValue, rowsValue) {
+    const speedText = `${speedValue} gen/s`;
+    if (speedOutput && speedOutput.textContent !== speedText) {
+      speedOutput.textContent = speedText;
     }
-    return null;
+    if (speedInput instanceof HTMLInputElement) {
+      speedInput.setAttribute('aria-valuetext', `${speedValue} generations per second`);
+    }
+
+    const sizeText = `${columnsValue} × ${rowsValue}`;
+    if (sizeOutput && sizeOutput.textContent !== sizeText) {
+      sizeOutput.textContent = sizeText;
+    }
+    if (sizeInput instanceof HTMLInputElement) {
+      sizeInput.setAttribute('aria-valuetext', `${columnsValue} by ${rowsValue} cells`);
+    }
   }
 
-  // Keep the readout tied to the world cell under the pointer, including when
-  // panning or zooming changes the coordinates beneath a stationary mouse.
+  // O(1) coordinate calculation via cached board geometry — zero DOM hit-testing.
   function syncHoveredPosition() {
     let value = '—';
     if (hoveredPointer) {
-      const cell = cellUnderPointer(hoveredPointer.x, hoveredPointer.y);
+      const cell = board.getCellAtPoint(hoveredPointer.x, hoveredPointer.y, false);
       if (cell) {
         value = `(${state.viewport.originX + cell.col}, ${state.viewport.originY + cell.row})`;
       }
     }
-    if (statEls.position && statEls.position.textContent !== value) {
-      statEls.position.textContent = value;
+    if (value !== lastHoveredText) {
+      lastHoveredText = value;
+      if (statEls.position) {
+        statEls.position.textContent = value;
+      }
     }
   }
 
   function syncStats() {
+    const statusText = state.running ? 'Running' : 'Paused';
     const values = {
       generation: String(state.generation),
       population: String(state.liveCells.size),
-      status: state.running ? 'Running' : 'Paused',
+      status: statusText,
       origin: `(${state.viewport.originX}, ${state.viewport.originY})`
     };
     for (const [name, value] of Object.entries(values)) {
       const element = statEls[name];
       if (element && element.textContent !== value) {
         element.textContent = value;
+      }
+    }
+    if (statEls.status) {
+      const runningFlag = String(state.running);
+      if (statEls.status.dataset.running !== runningFlag) {
+        statEls.status.dataset.running = runningFlag;
       }
     }
   }
@@ -176,9 +193,13 @@ function initSimulatorPage() {
       speedInput.value = String(state.speed);
     }
 
-    if (sizeInput instanceof HTMLInputElement && sizeInput.value !== String(state.viewport.columns)) {
-      sizeInput.value = String(state.viewport.columns);
+    const displayedCols = pendingGrid?.columns ?? state.viewport.columns;
+    const displayedRows = pendingGrid?.rows ?? state.viewport.rows;
+    if (sizeInput instanceof HTMLInputElement && sizeInput.value !== String(displayedCols)) {
+      sizeInput.value = String(displayedCols);
     }
+
+    syncSliderReadouts(state.speed, displayedCols, displayedRows);
 
     const hasPatterns = patternsLoaded && patternsById.size > 0;
     if (patternSelect instanceof HTMLSelectElement) {
@@ -193,7 +214,14 @@ function initSimulatorPage() {
   }
 
   function renderAll() {
-    board.render(state.viewport.originX, state.viewport.originY, state.liveCells, state.trail1, state.trail2, state.trail3);
+    board.render(
+      state.viewport.originX,
+      state.viewport.originY,
+      state.liveCells,
+      state.trail1,
+      state.trail2,
+      state.trail3
+    );
     syncStats();
   }
 
@@ -231,22 +259,30 @@ function initSimulatorPage() {
       throw new RangeError('Generation counter exceeded safe integer bounds.');
     }
     const nextCells = nextGeneration(state.liveCells);
-    const nextTrail1 = new Set();
-    const nextTrail2 = new Set();
-    const nextTrail3 = new Set();
-    for (const key of state.liveCells) {
-      if (!nextCells.has(key)) nextTrail1.add(key);
+
+    if (state.trailsEnabled) {
+      const nextTrail1 = new Set();
+      const nextTrail2 = new Set();
+      const nextTrail3 = new Set();
+      for (const key of state.liveCells) {
+        if (!nextCells.has(key)) nextTrail1.add(key);
+      }
+      for (const key of state.trail1) {
+        if (!nextCells.has(key)) nextTrail2.add(key);
+      }
+      for (const key of state.trail2) {
+        if (!nextCells.has(key)) nextTrail3.add(key);
+      }
+      state.trail1 = nextTrail1;
+      state.trail2 = nextTrail2;
+      state.trail3 = nextTrail3;
+    } else if (state.trail1.size > 0 || state.trail2.size > 0 || state.trail3.size > 0) {
+      state.trail1.clear();
+      state.trail2.clear();
+      state.trail3.clear();
     }
-    for (const key of state.trail1) {
-      if (!nextCells.has(key)) nextTrail2.add(key);
-    }
-    for (const key of state.trail2) {
-      if (!nextCells.has(key)) nextTrail3.add(key);
-    }
+
     state.liveCells = nextCells;
-    state.trail1 = nextTrail1;
-    state.trail2 = nextTrail2;
-    state.trail3 = nextTrail3;
     state.generation += 1;
   }
 
@@ -399,6 +435,7 @@ function initSimulatorPage() {
 
   function queueGridResize(grid) {
     pendingGrid = grid;
+    syncSliderReadouts(state.speed, grid.columns, grid.rows);
     if (resizeRafId === null) {
       resizeRafId = window.requestAnimationFrame(flushGridResize);
     }
@@ -426,7 +463,6 @@ function initSimulatorPage() {
     } else {
       state.liveCells.delete(key);
     }
-    // A manual edit changes the cell immediately, without advancing history.
     state.trail1.delete(key);
     state.trail2.delete(key);
     state.trail3.delete(key);
@@ -480,13 +516,6 @@ function initSimulatorPage() {
   }
 
   function gridCellFromPointer(clientX, clientY, metrics) {
-    // elementFromPoint continues to hit-test the visible cell while pointer
-    // capture sends events to the table. Outside the board, clamp to its edge
-    // so a captured drawing stroke can still finish smoothly.
-    const cell = cellUnderPointer(clientX, clientY);
-    if (cell) {
-      return cell;
-    }
     const rawCol = Math.floor((clientX - metrics.left) / metrics.stepX);
     const rawRow = Math.floor((clientY - metrics.top) / metrics.stepY);
     return {
@@ -649,9 +678,7 @@ function initSimulatorPage() {
         default:
           break;
       }
-      return;
     }
-
   });
 
   controlsSection.addEventListener('input', (event) => {
@@ -671,6 +698,11 @@ function initSimulatorPage() {
         updateTickProgress(performance.now());
       }
       state.speed = validSpeed;
+      syncSliderReadouts(
+        state.speed,
+        pendingGrid?.columns ?? state.viewport.columns,
+        pendingGrid?.rows ?? state.viewport.rows
+      );
       if (state.running && speedChanged) {
         scheduleNextTick();
       }
@@ -680,14 +712,9 @@ function initSimulatorPage() {
     if (target === sizeInput) {
       const validGrid = validateGridColumns(Number(target.value));
       if (validGrid) {
-        // Update the actual board on each slider input, including while the
-        // native range control is being dragged.
-        if (resizeRafId !== null) {
-          window.cancelAnimationFrame(resizeRafId);
-          resizeRafId = null;
-        }
-        pendingGrid = null;
-        resizeViewport(validGrid.columns, validGrid.rows);
+        // Coalesce DOM grid rebuilds to one per animation frame while keeping
+        // the numeric readout instantaneously synchronized.
+        queueGridResize(validGrid);
       }
     }
   });
@@ -699,7 +726,14 @@ function initSimulatorPage() {
     }
 
     if (target === trailToggle) {
+      state.trailsEnabled = target.checked;
       boardTable.classList.toggle('are-trails-hidden', !target.checked);
+      if (!target.checked) {
+        state.trail1.clear();
+        state.trail2.clear();
+        state.trail3.clear();
+        renderAll();
+      }
       return;
     }
 
@@ -723,11 +757,10 @@ function initSimulatorPage() {
         target.value = String(state.viewport.columns);
         return;
       }
-      resizeViewport(validGrid.columns, validGrid.rows);
+      pendingGrid = validGrid;
+      flushGridResize();
       saveCurrentPreferences();
-      return;
     }
-
   });
 
   // Pan without requiring board focus, while leaving form controls their arrow keys.
@@ -774,6 +807,11 @@ function initSimulatorPage() {
 
   boardTable.addEventListener('contextmenu', (event) => event.preventDefault());
 
+  function invalidateGeometryAndHover() {
+    board.invalidateMetrics();
+    syncHoveredPosition();
+  }
+
   function trackHoveredPosition(event) {
     if (event.pointerType === 'touch') {
       return;
@@ -788,8 +826,10 @@ function initSimulatorPage() {
     hoveredPointer = null;
     syncHoveredPosition();
   });
-  window.addEventListener('scroll', syncHoveredPosition, { passive: true });
-  window.addEventListener('resize', syncHoveredPosition);
+
+  window.addEventListener('scroll', invalidateGeometryAndHover, { passive: true });
+  window.addEventListener('resize', invalidateGeometryAndHover);
+  siteHeader?.addEventListener('transitionend', invalidateGeometryAndHover);
 
   // Pointer/touch gestures for drawing strokes and panning.
   boardTable.addEventListener('pointerdown', (event) => {
@@ -801,6 +841,7 @@ function initSimulatorPage() {
     }
     const gestureType = event.button === 2 ? 'pan' : 'draw';
     boardTable.focus({ preventScroll: true });
+    board.invalidateMetrics();
     const metrics = board.getMetrics();
     if (!metrics) {
       return;

@@ -19,36 +19,41 @@
   <script type="module" src="js/home.js"></script>
 </head>
 <body class="home-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" data-page="home">
-    <nav class="site-nav" aria-label="Primary navigation">
-      <ul class="site-nav__list">
-        <li class="site-nav__item">
-          <a
-            class="site-nav__link"
-            href="index.html"
-            aria-current="page"
-            data-page-target="home"
-          >Home</a>
-        </li>
-        <li class="site-nav__item">
-          <a
-            class="site-nav__link"
-            href="simulator.html"
-            data-page-target="simulator"
-          >
-            <span>Simulator</span>
-            <span class="glider" aria-hidden="true">
-              <span class="glider__cell"></span>
-              <span class="glider__cell"></span>
-              <span class="glider__cell"></span>
-              <span class="glider__cell"></span>
-              <span class="glider__cell"></span>
-            </span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <section class="site-header__bar" aria-label="Site masthead">
+      <p class="site-header__meta" aria-hidden="true">Conway · 1970</p>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="index.html"
+              aria-current="page"
+              data-page-target="home"
+            >Home</a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="simulator.html"
+              data-page-target="simulator"
+            >
+              <span>Simulator</span>
+              <span class="glider" aria-hidden="true">
+                <span class="glider__cell"></span>
+                <span class="glider__cell"></span>
+                <span class="glider__cell"></span>
+                <span class="glider__cell"></span>
+                <span class="glider__cell"></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <p class="site-header__meta site-header__meta--right" aria-hidden="true">Rule B3/S23</p>
+    </section>
 
     <section class="header-panel" id="header-description" aria-label="Page summary">
       <p class="header-panel__text" data-header-description>
@@ -82,7 +87,7 @@
     <nav class="home-index" aria-label="On this page">
       <p class="home-index__heading">Contents</p>
       <ol class="home-index__list">
-        <li><a href="#introduction"><span>01</span> Introduction</a></li>
+        <li><a href="#introduction" aria-current="location"><span>01</span> Introduction</a></li>
         <li><a href="#rules"><span>02</span> The rules</a></li>
         <li><a href="#significance"><span>03</span> Importance</a></li>
         <li><a href="#explore"><span>04</span> Simulator</a></li>
@@ -92,84 +97,198 @@
     <article class="home-content">
       <section id="introduction" class="home-intro" aria-labelledby="introduction-title">
         <section class="home-intro__copy">
-          <p class="home-eyebrow"><span class="home-eyebrow__mark" aria-hidden="true"></span> 01 / Introduction</p>
+          <p class="home-eyebrow"><span class="home-eyebrow__mark" aria-hidden="true"></span>01 / Cellular Automaton</p>
           <h1 id="introduction-title">Conway's<br>Game of Life<span class="home-title__dot">.</span></h1>
-          <p class="home-intro__lead">A cellular automaton devised by John Conway.</p>
-          <p>Conway's Game of Life is a mathematical model made of a grid of cells. Each cell is alive or dead, and its state in the next generation depends on its current state and its eight neighbors.</p>
-          <a class="home-text-link" href="#rules">Read the rules <span aria-hidden="true">↘</span></a>
+          <p class="home-intro__lead">A zero-player mathematical universe devised by John Horton Conway in 1970.</p>
+          <p>Conway's Game of Life unfolds on an unbounded grid of square cells. Each cell is either alive or dead, and every generation is determined simultaneously from its current state and its eight surrounding neighbors.</p>
+          <p class="home-intro__actions">
+            <a class="button button--primary" href="simulator.html">Open simulator <span aria-hidden="true">↗</span></a>
+            <a class="home-text-link" href="#rules">Read the rules <span aria-hidden="true">↘</span></a>
+          </p>
         </section>
+
         <figure class="home-demo" data-home-demo>
-          <canvas class="home-demo__canvas" width="576" height="320" aria-hidden="true"></canvas>
-          <figcaption>Gosper glider gun: a pattern that repeatedly produces moving gliders.</figcaption>
-          <button class="button home-demo__toggle" type="button" data-demo-toggle hidden>Pause animation</button>
+          <header class="home-demo__bar">
+            <p class="home-demo__plate">Plate 01 · Gosper Glider Gun</p>
+            <p class="home-demo__counter" data-demo-counter aria-hidden="true">Gen 000 / 180</p>
+          </header>
+          <canvas
+            class="home-demo__canvas"
+            width="576"
+            height="320"
+            role="img"
+            aria-label="Animated Gosper glider gun emitting diagonal gliders across a square drafting grid"
+          ></canvas>
+          <footer class="home-demo__footer">
+            <figcaption>First finite pattern discovered with unbounded growth, emitting a new glider every 30 generations.</figcaption>
+            <button class="button home-demo__toggle" type="button" data-demo-toggle hidden>Pause</button>
+          </footer>
         </figure>
       </section>
 
       <section id="rules" class="home-section" aria-labelledby="rules-title">
         <header class="home-section__heading">
-          <p class="home-eyebrow">02 / The rules</p>
-          <h2 id="rules-title">The rules<br>of Life<span class="home-title__dot">.</span></h2>
-          <p>In each generation, all cells are updated simultaneously according to their current states and the states of their eight neighbors.</p>
+          <p class="home-eyebrow">02 / Transition Law · B3/S23</p>
+          <h2 id="rules-title">Four rules govern<br>every generation<span class="home-title__dot">.</span></h2>
+          <p>At each discrete step, every cell evaluates its eight immediate neighbors—horizontal, vertical, and diagonal—and transitions simultaneously.</p>
         </header>
+
         <section class="rules-grid" aria-label="The four rules of Life">
           <article class="rule">
-            <p class="rule__number">01 <span>/</span> A living cell</p>
-            <span class="rule__diagram" aria-hidden="true"><span></span><span class="is-alive"></span><span></span><span></span><span class="is-alive is-target"></span><span></span><span></span><span></span><span></span></span>
-            <h3>Underpopulation</h3>
-            <p>A living cell with fewer than two living neighbors dies.</p>
+            <header class="rule__header">
+              <p class="rule__number">Rule 01 <span>/</span> Live cell</p>
+              <p class="rule__formula">n &lt; 2 → dies</p>
+            </header>
+            <section class="rule__body">
+              <h3>Underpopulation</h3>
+              <p>A living cell with fewer than two living neighbors dies in the next generation.</p>
+            </section>
+            <section class="rule__transition" aria-hidden="true">
+              <span class="rule__diagram">
+                <span></span><span class="is-alive"></span><span></span>
+                <span></span><span class="is-alive is-target"></span><span></span>
+                <span></span><span></span><span></span>
+              </span>
+              <span class="rule__arrow">→</span>
+              <span class="rule__diagram">
+                <span></span><span></span><span></span>
+                <span></span><span class="is-target"></span><span></span>
+                <span></span><span></span><span></span>
+              </span>
+            </section>
           </article>
+
           <article class="rule">
-            <p class="rule__number">02 <span>/</span> A living cell</p>
-            <span class="rule__diagram" aria-hidden="true"><span></span><span class="is-alive"></span><span></span><span></span><span class="is-alive is-target"></span><span class="is-alive"></span><span></span><span></span><span></span></span>
-            <h3>Survival</h3>
-            <p>A living cell with two or three living neighbors survives.</p>
+            <header class="rule__header">
+              <p class="rule__number">Rule 02 <span>/</span> Live cell</p>
+              <p class="rule__formula">n = 2, 3 → lives</p>
+            </header>
+            <section class="rule__body">
+              <h3>Survival</h3>
+              <p>A living cell with two or three living neighbors remains alive unchanged.</p>
+            </section>
+            <section class="rule__transition" aria-hidden="true">
+              <span class="rule__diagram">
+                <span></span><span class="is-alive"></span><span></span>
+                <span></span><span class="is-alive is-target"></span><span class="is-alive"></span>
+                <span></span><span></span><span></span>
+              </span>
+              <span class="rule__arrow">→</span>
+              <span class="rule__diagram">
+                <span></span><span class="is-alive"></span><span class="is-alive"></span>
+                <span></span><span class="is-alive is-target"></span><span class="is-alive"></span>
+                <span></span><span></span><span></span>
+              </span>
+            </section>
           </article>
+
           <article class="rule">
-            <p class="rule__number">03 <span>/</span> A living cell</p>
-            <span class="rule__diagram" aria-hidden="true"><span class="is-alive"></span><span class="is-alive"></span><span class="is-alive"></span><span></span><span class="is-alive is-target"></span><span class="is-alive"></span><span></span><span></span><span></span></span>
-            <h3>Overpopulation</h3>
-            <p>A living cell with more than three living neighbors dies.</p>
+            <header class="rule__header">
+              <p class="rule__number">Rule 03 <span>/</span> Live cell</p>
+              <p class="rule__formula">n &gt; 3 → dies</p>
+            </header>
+            <section class="rule__body">
+              <h3>Overpopulation</h3>
+              <p>A living cell with more than three living neighbors dies from crowding.</p>
+            </section>
+            <section class="rule__transition" aria-hidden="true">
+              <span class="rule__diagram">
+                <span class="is-alive"></span><span class="is-alive"></span><span class="is-alive"></span>
+                <span></span><span class="is-alive is-target"></span><span class="is-alive"></span>
+                <span></span><span></span><span></span>
+              </span>
+              <span class="rule__arrow">→</span>
+              <span class="rule__diagram">
+                <span class="is-alive"></span><span></span><span class="is-alive"></span>
+                <span></span><span class="is-target"></span><span class="is-alive"></span>
+                <span></span><span></span><span></span>
+              </span>
+            </section>
           </article>
+
           <article class="rule">
-            <p class="rule__number">04 <span>/</span> A dead cell</p>
-            <span class="rule__diagram" aria-hidden="true"><span></span><span class="is-alive"></span><span class="is-alive"></span><span class="is-alive"></span><span class="is-target"></span><span></span><span></span><span></span><span></span></span>
-            <h3>Reproduction</h3>
-            <p>A dead cell with exactly three living neighbors becomes alive.</p>
+            <header class="rule__header">
+              <p class="rule__number">Rule 04 <span>/</span> Dead cell</p>
+              <p class="rule__formula">n = 3 → born</p>
+            </header>
+            <section class="rule__body">
+              <h3>Reproduction</h3>
+              <p>A dead cell with exactly three living neighbors becomes a living cell.</p>
+            </section>
+            <section class="rule__transition" aria-hidden="true">
+              <span class="rule__diagram">
+                <span></span><span class="is-alive"></span><span class="is-alive"></span>
+                <span class="is-alive"></span><span class="is-target"></span><span></span>
+                <span></span><span></span><span></span>
+              </span>
+              <span class="rule__arrow">→</span>
+              <span class="rule__diagram">
+                <span></span><span class="is-alive"></span><span class="is-alive"></span>
+                <span></span><span class="is-alive is-target"></span><span></span>
+                <span></span><span></span><span></span>
+              </span>
+            </section>
           </article>
         </section>
-        <p class="rules-note"><span class="rules-note__symbol" aria-hidden="true"></span> The outlined cell is the one being considered.</p>
+
+        <p class="rules-note">
+          <span class="rules-note__symbol" aria-hidden="true"></span>
+          The vermilion-outlined center square marks the cell being evaluated from generation <em>t</em> to <em>t + 1</em>.
+        </p>
       </section>
 
       <section id="significance" class="home-section home-significance" aria-labelledby="significance-title">
         <header class="home-section__heading">
-          <p class="home-eyebrow">03 / Importance</p>
-          <h2 id="significance-title">Importance<span class="home-title__dot">.</span></h2>
+          <p class="home-eyebrow">03 / Mathematical Significance</p>
+          <h2 id="significance-title">Emergence from<br>local simplicity<span class="home-title__dot">.</span></h2>
+          <dl class="spec-ledger" aria-label="Key facts about Conway's Game of Life">
+            <dt>First published</dt>
+            <dd>October 1970, <em>Scientific American</em></dd>
+            <dt>Inventor</dt>
+            <dd>John Horton Conway</dd>
+            <dt>Rule notation</dt>
+            <dd>B3 / S23 (Born 3, Survive 2 or 3)</dd>
+            <dt>Computation</dt>
+            <dd>Universal (Turing-complete)</dd>
+          </dl>
         </header>
+
         <section class="home-significance__copy">
-          <p>Introduced to a wider audience in 1970, the Game of Life illustrates how complex patterns can emerge from local interactions between cells.</p>
-          <p>Some patterns remain unchanged, some repeat, and others move across the grid. Certain arrangements can also perform computation, making Life relevant to the study of mathematics and computer science.</p>
-          <a class="home-text-link" href="#references">View the sources <span aria-hidden="true">↘</span></a>
+          <p>Introduced to the public by Martin Gardner in his October 1970 <em>Mathematical Games</em> column, the Game of Life became the canonical demonstration of how intricate global order can emerge purely from simple local rules.</p>
+          <p>From four elementary conditions arise stable still lifes, rhythmic oscillators, translating spaceships, and chaotic methuselahs. Because gliders can carry signals and interact like logic gates, Life is capable of universal computation—making it a cornerstone of theoretical computer science, discrete mathematics, and complexity theory.</p>
+          <a class="home-text-link" href="#references">View primary sources <span aria-hidden="true">↘</span></a>
         </section>
       </section>
 
       <section id="explore" class="home-section home-cta" aria-labelledby="explore-title">
-        <p class="home-eyebrow">04 / Simulator</p>
-        <h2 id="explore-title">Simulating Life<span class="home-title__dot">.</span></h2>
-        <p>Use the simulator to create an initial pattern and observe how it changes over successive generations.</p>
-        <a class="button button--primary home-cta__button" href="simulator.html">Open the simulator <span aria-hidden="true">↗</span></a>
+        <section class="home-cta__plate">
+          <section class="home-cta__copy">
+            <p class="home-eyebrow">04 / Interactive Workbench</p>
+            <h2 id="explore-title">Experiment with<br>the universe<span class="home-title__dot">.</span></h2>
+            <p>Draw living cells directly on an unbounded sparse plane, place classic patterns at any orientation, pan across coordinates, and step through generations at your own pace.</p>
+          </section>
+          <p class="home-cta__action">
+            <a class="button button--primary home-cta__button" href="simulator.html">
+              <span>Launch simulator</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </section>
       </section>
     </article>
   </main>
 
   <footer id="references" class="home-footer">
-    <section aria-labelledby="sources-title">
-      <h2 id="sources-title">Sources &amp; further reading</h2>
-      <ul>
-        <li><a href="https://www.ibiblio.org/lifepatterns/october1970.html">Martin Gardner's original introduction to Life</a></li>
-        <li><a href="https://plato.stanford.edu/entries/cellular-automata/">Stanford Encyclopedia of Philosophy / Cellular automata</a></li>
-      </ul>
+    <section class="home-footer__inner">
+      <section aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources &amp; further reading</h2>
+        <ul>
+          <li><a href="https://www.ibiblio.org/lifepatterns/october1970.html">Martin Gardner's October 1970 introduction to Life</a></li>
+          <li><a href="https://plato.stanford.edu/entries/cellular-automata/">Stanford Encyclopedia of Philosophy — Cellular Automata</a></li>
+        </ul>
+      </section>
+      <p class="home-footer__credit">Created by Andy · <a href="https://github.com/n00bmaster-66/conways-game-of-life">Project repository</a></p>
     </section>
-    <p>Created by Andy · <a href="https://github.com/n00bmaster-66/conways-game-of-life">Project repository</a></p>
   </footer>
 </body>
 </html>

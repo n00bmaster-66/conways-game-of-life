@@ -1,48 +1,45 @@
 /* ==========================================================================
    style.css
-   Design tokens, base layer and shared primitives.
+   1970 Scientific American / Swiss Drafting Sheet design system.
+   Design tokens, base typography, focus ring, and accessibility primitives.
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* --- Global colour palette --- */
-  --color-background: #0c1020;
-  --color-surface: #16172d;
-  --color-surface-hover: #22213b;
-  --color-accent: #74d8ee;
-  --color-text: #e8e9f6;
-  --color-text-muted: #a7afc8;
-  --color-border: #48516f;
-  --color-border-interactive: #8c98bb;
+  /* --- Global archival drafting palette --- */
+  --color-background: #f4f1ea;
+  --color-surface: #eae5d9;
+  --color-surface-elevated: #faf8f3;
+  --color-surface-hover: #e1dacb;
+  --color-accent: #b83420;
+  --color-accent-hover: #9a2918;
+  --color-accent-soft: rgba(184, 52, 32, 0.1);
+  --color-text: #181816;
+  --color-text-muted: #524f47;
+  --color-border: #cfc8b8;
+  --color-border-strong: #8a8476;
+  --color-border-interactive: #524f47;
+  --color-ink: #181816;
+  --color-on-accent: #faf8f3;
 
-  /* --- Semantic colour tokens derived from the palette --- */
-  --color-cell-alive: var(--color-accent);
-  --color-cell-dead: var(--color-surface);
-  --color-cell-trail-1: rgba(116, 216, 238, 0.48);
-  --color-cell-trail-2: rgba(116, 216, 238, 0.22);
-  --color-cell-trail-3: rgba(116, 216, 238, 0.1);
+  /* --- Semantic board & state tokens --- */
+  --color-cell-alive: var(--color-ink);
+  --color-cell-alive-mark: rgba(250, 248, 243, 0.28);
+  --color-cell-dead: var(--color-surface-elevated);
+  --color-cell-grid: #ddd6c7;
+  --color-cell-hover: #e7e1d3;
+  --color-cell-trail-1: rgba(184, 52, 32, 0.28);
+  --color-cell-trail-2: rgba(184, 52, 32, 0.15);
+  --color-cell-trail-3: rgba(184, 52, 32, 0.07);
   --color-focus: var(--color-accent);
-  --color-accent-glow: rgba(116, 216, 238, 0.32);
-  --color-on-accent: var(--color-background);
+  --color-accent-glow: rgba(184, 52, 32, 0.2);
 
-  /* Restrained spectral light and brushed-metal details. */
-  --aura-cyan: rgba(91, 205, 239, 0.25);
-  --aura-violet: rgba(97, 75, 175, 0.26);
-  --aura-wine: rgba(147, 67, 126, 0.22);
-  --aura-cyan-soft: rgba(91, 205, 239, 0.11);
-  --aura-violet-soft: rgba(97, 75, 175, 0.14);
-  --aura-wine-soft: rgba(147, 67, 126, 0.10);
-  --aura-cyan-faint: rgba(91, 205, 239, 0.035);
-  --aura-violet-faint: rgba(97, 75, 175, 0.035);
-  --aura-grain: url("../assets/aura-grain.svg");
-  --aura-gradient: linear-gradient(110deg, transparent, var(--aura-cyan), var(--aura-violet), var(--aura-wine), transparent);
-  --aura-shadow: -10px 12px 36px -24px var(--aura-cyan), 12px 14px 38px -24px var(--aura-violet), 0 18px 42px -30px var(--aura-wine);
-  --chrome-line: rgba(220, 225, 246, 0.15);
-  --chrome-highlight: rgba(235, 239, 255, 0.09);
-  --chrome-sheen: linear-gradient(150deg, var(--chrome-highlight), transparent 48%);
+  /* --- Crisp architectural elevation (no diffuse neon blur) --- */
+  --shadow-plate: 0 1px 0 var(--color-border-strong), 0 10px 24px -20px rgba(24, 24, 22, 0.32);
+  --shadow-control: 0 1px 0 rgba(24, 24, 22, 0.12);
 
-  /* --- Spacing scale (DESIGN.md 7.2) --- */
+  /* --- Spacing scale --- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -52,29 +49,33 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
-  /* --- Typography (DESIGN.md 6.3 / 7.3) --- */
-  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas,
+  /* --- Typography (local system stacks only; CSP font-src 'none') --- */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Liberation Serif", "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas,
     "Liberation Mono", Menlo, monospace;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-  --text-display: 2.25rem;
-  --text-section: 1.75rem;
-  --text-subheading: 1.25rem;
+
+  --text-display: 2.5rem;
+  --text-section: 1.85rem;
+  --text-subheading: 1.15rem;
   --text-body: 1rem;
   --text-small: 0.875rem;
+  --text-micro: 0.75rem;
 
-  /* --- Shape and motion (DESIGN.md 3.3.3 / 7.4) --- */
-  --radius: 4px;
-  --duration-header: 300ms;
-  --duration-description: 200ms;
-  --duration-quick: 150ms;
+  /* --- Shape and motion --- */
+  --radius: 2px;
+  --duration-header: 260ms;
+  --duration-description: 180ms;
+  --duration-quick: 130ms;
   --glider-unit: 0.25rem;
 
-  /* --- Header dimensions (DESIGN.md 3.3.1) --- */
+  /* --- Header dimensions --- */
   --header-nav-max-width: 22.5rem;
-  --header-nav-height: 3.25rem;
+  --header-nav-height: 2.75rem;
   --header-padding-inline: var(--space-5);
-  --header-description-max-width: 37.5rem;
+  --header-description-max-width: 38rem;
 }
 
 /* ==========================================================================
@@ -96,15 +97,11 @@ html {
 body {
   margin: 0;
   background-color: var(--color-background);
-  background-image: var(--aura-grain),
-    radial-gradient(ellipse 44rem 22rem at 92% 0%, var(--aura-violet-soft), transparent 72%),
-    radial-gradient(ellipse 34rem 22rem at 4% 12%, var(--aura-cyan-soft), transparent 72%),
-    radial-gradient(ellipse 38rem 24rem at 75% 65%, var(--aura-wine-soft), transparent 75%);
-  background-size: 180px 180px, auto, auto, auto;
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-body);
-  line-height: 1.6;
+  line-height: 1.62;
+  text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -113,10 +110,10 @@ h2,
 h3,
 h4 {
   margin: 0 0 var(--space-4);
-  font-family: var(--font-mono);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.015em;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: var(--color-text);
 }
 
@@ -129,12 +126,15 @@ h2 {
 }
 
 h3 {
+  font-family: var(--font-mono);
   font-size: var(--text-subheading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 p {
   margin: 0 0 var(--space-4);
-  max-width: 68ch;
+  max-width: 64ch;
 }
 
 ul,
@@ -149,12 +149,13 @@ li {
 
 a {
   color: var(--color-accent);
+  text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--color-text);
+  color: var(--color-ink);
 }
 
 strong {
@@ -177,7 +178,7 @@ img {
 }
 
 /* ==========================================================================
-   Focus
+   Focus & Skip Link (WCAG 2.1 AA)
    ========================================================================== */
 
 :focus-visible {
@@ -188,6 +189,28 @@ img {
 
 :focus:not(:focus-visible) {
   outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius);
+  background-color: var(--color-surface-elevated);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--duration-quick) ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* ==========================================================================
@@ -204,4 +227,14 @@ img {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skip-link {
+    transition-duration: 1ms;
+  }
 }
