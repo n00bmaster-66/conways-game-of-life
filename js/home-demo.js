@@ -109,7 +109,7 @@ export async function initHomeDemo(doc = document) {
 
   // Respect prefers-reduced-motion: play by default unless reduced motion is requested.
   const motionPreference = view.matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = !motionPreference.matches;
+  let playing = motionPreference.matches;
   let visible = true;
   let rafId = null;
   let lastTimestamp = null;
